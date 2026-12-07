@@ -94,6 +94,33 @@ function stopChangeStreamWatcher() {
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+// External keepalive endpoint (must remain before Basic Auth)
+app.get('/keepalive', async (req, res) => {
+    try {
+        if (mongoose.connection.readyState !== 1) {
+            return res.status(503).json({
+                ok: false,
+                message: 'MongoDB is not connected'
+            });
+        }
+
+        await mongoose.connection.db.admin().ping();
+        await Cow.findOne().select('_id').lean();
+
+        res.set('Cache-Control', 'no-store');
+        return res.status(200).json({
+            ok: true,
+            message: 'MongoDB responded'
+        });
+    } catch (err) {
+        console.error('Keepalive failed:', err);
+        return res.status(500).json({
+            ok: false,
+            message: 'MongoDB keepalive failed'
+        });
+    }
+});
+
 // Basic Auth (optional)
 if (process.env.USER && process.env.PASSWORD) {
     app.use(basicAuth({
