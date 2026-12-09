@@ -26,34 +26,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.querySelector('#editSheepForm');
 
     const tagInput = document.querySelector('#EditsheepTag');
-    const checkDigitInput = document.querySelector('#EditsheepcheckDigit');
     const birthDateInput = document.querySelector('#EditsheepbirthDate');
-    const breedCountInput = document.querySelector('#EditsheepBreedCount');
-    const lastTimeInput = document.querySelector('#EditsheeplastTimeCalved');
-    const lastSanitationInput = document.querySelector("#EditsheepdateOfLastSanitation");
     const idInput = document.querySelector('#EditsheepId');
     const commentsInput = document.querySelector('#EditsheepComments');
+    const electronicIdentificationInput = document.querySelector('#EditsheepElectronicIdentification');
+    const sexInput = document.querySelector('#EditsheepSex');
 
     editButtons.forEach(button => {
         button.addEventListener('click', () => {
             const sheepId = button.getAttribute('data-id');
             const tag = button.getAttribute('data-tag');
-            const checkDigit = button.getAttribute('data-checkDigit');
             const birthDate = button.getAttribute('data-birthDate');
-            const breedCount = button.getAttribute('data-breedcount');
-            const lastTime = button.getAttribute('data-lasttimecalved');
-            const lastTimeSanitized = button.getAttribute('data-dateoflastsanitation');
-            
             const comments = button.getAttribute('data-comments');
+            const electronicIdentification = button.getAttribute('data-electronic-identification');
+            const sex = button.getAttribute('data-sex');
             // Fill form fields
             idInput.value = sheepId;
             tagInput.value = tag;
-            checkDigitInput.value = checkDigit;
             birthDateInput.value = formatDateForInput(birthDate);
-            breedCountInput.value = breedCount;
-            lastTimeInput.value = formatDateForInput(lastTime);
             commentsInput.value = comments;
-            lastSanitationInput.value = formatDateForInput(lastTimeSanitized);
+            electronicIdentificationInput.value = electronicIdentification || '';
+            sexInput.value = sex || '';
             
             // Update form action dynamically
             form.action = `/updateSheep/${sheepId}`;

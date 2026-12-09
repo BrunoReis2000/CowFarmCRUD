@@ -1,8 +1,10 @@
 const mongoose = require('mongoose');
 
 const sheepSchema = new mongoose.Schema({
-    tag: {type: Number, required: true, unique: true},
-    checkDigit: {type: Number, required: true},
+    electronicIdentification: {type: String, required: false},
+    tag: {type: String, required: true, unique: true}, // Marca Auricular
+    checkDigit: {type: Number, required: false},
+    sex: {type: String, required: false},
     birthDate: {type: Date, required: false},
     breedCount: {type: Number, required: false},
     lastTimeCalved: {type: Date, required: false},

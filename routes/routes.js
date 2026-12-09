@@ -38,8 +38,10 @@ router.post('/addSheep', async (req, res) => {
     try {
         const sheep = new Sheep({
             
+            electronicIdentification: req.body.electronicIdentification,
             tag: req.body.tag,
             checkDigit: req.body.checkDigit,
+            sex: req.body.sex,
             birthDate: req.body.birthDate,
             breedCount: req.body.breedCount,
             lastTimeCalved: req.body.lastTimeCalved,
@@ -77,7 +79,12 @@ router.get('/', async (req, res) => {
 
 // Excel to JSON converter page
 router.get('/import', (req, res) => {
-    res.render('xlsxToJson');
+    res.render('xlsxToJson', { animalType: 'cow' });
+});
+
+// Excel to JSON converter page for sheep
+router.get('/importsheep', (req, res) => {
+    res.render('xlsxToJson', { animalType: 'sheep' });
 });
 
 
@@ -122,8 +129,10 @@ router.post('/updateSheep/:sheepId', async (req, res) => {
             id,
             {
                 $set: {
+                    electronicIdentification: req.body.electronicIdentification,
                     tag: req.body.tag,
                     checkDigit: req.body.checkDigit,
+                    sex: req.body.sex,
                     breedCount: req.body.breedCount,
                     birthDate: req.body.birthDate,
                     lastTimeCalved: req.body.lastTimeCalved,
@@ -218,6 +227,44 @@ router.post('/bulkAddCows', async (req, res) => {
             res.status(500).json({ 
                 message: err.message, 
                 type: 'danger' 
+            });
+        }
+    }
+});
+
+// Bulk insert sheep from JSON
+router.post('/bulkAddSheep', async (req, res) => {
+    console.log('POST /bulkAddSheep called');
+
+    try {
+        const sheepsData = req.body.sheeps;
+
+        if (!Array.isArray(sheepsData)) {
+            return res.status(400).json({
+                message: 'Invalid data format. Expected array of sheep.',
+                type: 'danger'
+            });
+        }
+
+        const result = await Sheep.insertMany(sheepsData, { ordered: false });
+
+        res.json({
+            message: `${result.length} ovelhas adicionadas com sucesso!`,
+            type: 'success',
+            inserted: result.length
+        });
+    } catch (err) {
+        console.error('Error in bulkAddSheep:', err);
+
+        if (err.code === 11000) {
+            res.status(400).json({
+                message: 'Algumas ovelhas já existem na base de dados (duplicatas ignoradas).',
+                type: 'warning'
+            });
+        } else {
+            res.status(500).json({
+                message: err.message,
+                type: 'danger'
             });
         }
     }

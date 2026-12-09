@@ -25,11 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const infoButtons = document.querySelectorAll('.infoSheepBtn');
 
     const tagInput = document.querySelector('#InfosheepTag');
-    const checkDigitInput = document.querySelector('#InfosheepcheckDigit');
+    const electronicIdentificationInput = document.querySelector('#InfosheepElectronicIdentification');
     const birthDateInput = document.querySelector('#InfosheepbirthDate');
-    const breedCountInput = document.querySelector('#InfosheepBreedCount');
-    const lastTimeInput = document.querySelector('#InfosheeplastTimeCalved');
-    const lastSanitationInput = document.querySelector("#InfosheepdateOfLastSanitation");
+    const sexInput = document.querySelector('#InfosheepSex');
     const commentsInput = document.querySelector('#InfosheepComments');
     const idInput = document.querySelector('#InfosheepId');
 
@@ -39,23 +37,17 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', (e) => {
             const sheepId = button.getAttribute('data-infoid');
             const tag = button.getAttribute('data-infotag');
-            const checkDigit = button.getAttribute('data-infocheckDigit');
+            const electronicIdentification = button.getAttribute('data-infoelectronicidentification');
             const birthDate = button.getAttribute('data-infobirthDate');
-            const breedCount = button.getAttribute('data-infobreedcount');
-            const lastTimeCalved = button.getAttribute('data-infolasttimecalved');
+            const sex = button.getAttribute('data-infosex');
             const comments = button.getAttribute('data-infocomments');
-            const lastTimeSanitized = button.getAttribute('data-infodateoflastsanitation');
-            
 
-            // Fill form fields
             idInput.value = sheepId;
-            tagInput.value = tag;
-            checkDigitInput.value = checkDigit;
+            tagInput.value = tag || '';
+            electronicIdentificationInput.value = electronicIdentification || '';
             birthDateInput.value = formatDateForInput(birthDate);
-            breedCountInput.value = breedCount;
-            lastTimeInput.value = formatDateForInput(lastTimeCalved);
-            commentsInput.value = comments;
-            lastSanitationInput.value = formatDateForInput(lastTimeSanitized);
+            sexInput.value = sex || '';
+            commentsInput.value = comments || '';
             
 
             // Update form action dynamically

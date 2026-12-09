@@ -1,25 +1,32 @@
-
-
-
 <script>
 $(document).ready(function () {
-    $('table').DataTable({
+    $('table').each(function () {
+        const table = $(this);
+        if ($.fn.DataTable.isDataTable(table)) return;
+
+        const headers = table.find('thead th');
+        const columns = [];
+
+        headers.each(function (index) {
+            if ($(this).text().includes('Comentários')) {
+                columns[index] = {
+                    render: function(data) {
+                        return data ? String(data).replace(/\n/g, '<br>') : '';
+                    }
+                };
+            } else {
+                columns[index] = null;
+            }
+        });
+
+        table.DataTable({
         columnDefs: [
             {
                 targets: "_all",
                 className: "dt-left"
             }
         ],
-        //os nulls representam as outras colunas, qualquer adicao ou subtracao de colunas implica mudar esta parte do codigo
-        columns: [
-            null, null, null, null, null, null,
-            {
-                "render": function(data, type, row){
-                    return data.replace(/\n/g, '<br>');
-                }
-            },
-            null
-        ],
+        columns: columns,
         language: {
             sProcessing: "Processando...",
             sLengthMenu: "Mostrar _MENU_ registos",
@@ -39,8 +46,8 @@ $(document).ready(function () {
         },
         autoWidth: false,
         order: [[0, 'desc']],
-        pagingType: "full_numbers",
-        
+        pagingType: "full_numbers"
+        });
     });
 });
 </script>
